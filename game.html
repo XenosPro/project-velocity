@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#04121f"><title>PROJECT VELOCITY V4 • Night Run</title>
+<meta name="description" content="Race across a rain-soaked city. Three rooftop parkour courses with drone patrols, wall runs and laser gates. Play in your browser.">
+<link rel="preload" href="night.webp" as="image">
+<link rel="stylesheet" href="night.css?v=4">
+</head><body>
+<div id="world" hidden><div id="sky"></div><canvas id="bolts"></canvas><canvas id="game"></canvas><canvas id="fx"></canvas><div id="lens"></div></div>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="tune" viewBox="0 0 24 24"><path d="M3 6h3m4 0h11M3 12h11m4 0h3M3 18h4m4 0h10"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></symbol>
+<symbol id="speaker" viewBox="0 0 24 24"><path d="M2 9h5l6-5v16l-6-5H2Z M16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+<symbol id="silent" viewBox="0 0 24 24"><path d="M2 9h5l6-5v16l-6-5H2Z M17 9l6 6m0-6-6 6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 3v18l14-9Z" fill="currentColor" stroke="none"/></symbol>
+</defs></svg>
+<audio id="sound" preload="none" loop></audio>
+<audio id="thunder" preload="auto" src="thunder.mp3"></audio>
+<audio id="blast" preload="auto" src="pulse.mp3"></audio>
+<img hidden alt="" id="hand" src="hand.webp">
+<section id="menu">
+<div id="scene"></div>
+<div class="tools"><button id="records"><svg viewBox="0 0 24 24"><path d="M7 3h10v6c0 8-10 8-10 0zM7 5H3q0 6 5 6m9-6h4q0 6-5 6m-4 4v5m-4 1h8"/></svg>Leaderboard</button><button id="music" aria-label="Toggle music"><svg><use href="#speaker"/></svg><span>Music on</span></button><button id="full" title="Fullscreen" aria-label="Toggle fullscreen"><svg><use href="#expand"/></svg></button></div>
+<main>
+<h1 aria-label="Project Velocity"><span class="project"><i></i>PROJECT <em>V4</em></span>
+<svg class="logo" viewBox="0 0 608 99" fill="currentColor" aria-hidden="true">
+<g transform="translate(22 1) skewX(-13)">
+<path d="M0 0H26L39 67 53 0H79L53 96H24Z M84 0H152V21H109V37H146V57H109V75H152V96H84Z M161 0H187V74H226V96H161Z"/>
+<path fill-rule="evenodd" d="M247 0H295L308 13V83L295 96H247L234 83V13ZM264 21L259 26V70L264 75H278L283 70V26L278 21Z"/>
+<path d="M328 0H377L389 12V32H364V25L360 21H344L340 25V71L344 75H360L364 71V63H389V84L377 96H328L315 83V13Z M397 0H422V96H397Z M430 0H500V22H478V96H452V22H430Z M504 0H532L544 34 557 0H584L557 58V96H531V58Z"/>
+</g></svg></h1>
+<div class="chooser">
+<button id="prev" aria-label="Previous level"><svg><path d="M15 5l-7 7 7 7"/></svg></button>
+<div id="levelInfo" aria-live="polite"><div class="meta"><span id="number"></span><span id="difficulty"></span></div><h2 id="level"></h2></div>
+<button id="next" aria-label="Next level"><svg><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<div class="actions"><button id="start" class="primary"><svg><use href="#play"/></svg>Start run</button><button id="settings" class="outline"><svg><use href="#tune"/></svg>Settings</button></div>
+<div id="best"></div>
+</main>
+<footer id="keys"><div><b>WASD</b> Move</div><div><b>Mouse</b> Look</div><div><b>Space</b> Jump / Wall-run</div><div><b>Shift</b> Slide</div><div><b>Click / F</b> Pulse</div><div><b>R</b> Retry</div><div><b>Esc</b> Pause</div></footer>
+<div id="touchHint">Move with the left pad · Drag to look · Hold jump by a glowing wall to wall-run</div>
+</section>
+<section id="hud" hidden>
+<div class="top"><div><strong id="clock">00:00</strong><small id="course"></small></div><div class="meter"><span id="meters"></span><div class="bar"><i id="progress"></i></div><small id="cp"></small></div>
+<div class="score"><strong id="score">0</strong><small id="combo">×1</small></div><button id="pauseBtn" aria-label="Pause">Ⅱ</button></div>
+<div class="aim"></div>
+<div id="launch" hidden><div id="call" aria-live="polite"></div><div id="flights"><i></i><i></i><i></i></div></div>
+<div id="charge"><span id="capacitor"></span><div><i id="fill"></i></div></div><div id="msg"></div><div id="hint"></div><div class="bottom"><div><strong id="speed">0</strong> km/h</div><small id="fps"></small></div>
+<div id="touch"><div id="pad"><i></i></div><div id="acts"><button data-k="KeyF">Pulse</button><button data-k="ShiftLeft">Slide</button><button data-k="Space">Jump</button></div></div>
+</section>
+<section id="overlay" hidden><article>
+<div id="sub"></div><h2 id="heading"></h2><p id="stats"></p>
+<div id="results" hidden>
+<div id="medals"></div>
+<button id="post" class="outline">Post time to leaderboard</button>
+<p id="notice" role="status"></p><button id="ranking">View leaderboard</button>
+</div>
+<div id="options">
+<label>Graphics<select id="quality"><option value="0.7">Performance</option><option value="1">Balanced</option><option value="1.35">High</option></select></label>
+<label>Look sensitivity<input id="sensitivity" type="range" min="0.4" max="2" step="0.1" value="1"></label>
+<label>Music volume<input id="volume" type="range" min="0" max="100" value="42"></label>
+<label>Effects volume<input id="effects" type="range" min="0" max="100" value="75"></label>
+<label>Lightning<input id="lightning" type="checkbox" checked></label>
+<label>Camera motion<input id="motion" type="checkbox" checked></label><label>Rain<input id="rain" type="checkbox" checked></label>
+<p>Jump near a cyan wall and hold jump to glide along it. Use Pulse to destroy a drone, shut down a laser for 2 seconds or pull in a cyan shard. The pulse recharges in 1.6 seconds.</p>
+</div>
+<div class="actions"><button id="accept" class="primary">Resume</button><button id="restart" class="outline">Retry</button><button id="exit">Main menu</button></div>
+</article></section>
+<dialog id="board" aria-labelledby="boardTitle">
+<div class="cap"><span>Project Velocity &nbsp; / &nbsp; V4</span><button aria-label="Close leaderboard" id="closeBoard">×</button></div>
+<h2 id="boardTitle">Leaderboard</h2>
+<div id="courses"></div>
+<div id="myStats"></div>
+<div class="tabs"><button id="topTimes" aria-pressed="true">Global top 10</button><button id="trophies">Achievements</button></div>
+<div id="entries" aria-live="polite"></div>
+<p id="legend"></p></dialog>
+<script type="module" src="game.js?v=4"></script></body></html>
